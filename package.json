@@ -1,0 +1,16 @@
+{
+  "name": "my-shop",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api \"npm run dev -w web\" \"npm run dev -w api\"",
+    "build": "npm run build -w api && npm run build -w web",
+    "start": "concurrently -n web,api \"npm run start -w web\" \"npm run start -w api\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
