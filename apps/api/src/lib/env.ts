@@ -7,6 +7,8 @@ const schema = z.object({
     PORT: z.coerce.number().int().positive().default(4000),
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
     DATABASE_URL: z.string().min(1),
+    SITE_URL: z.url(),
+    BETTER_AUTH_SECRET: z.string().min(32),
 });
 
 // Fail at startup if a value is missing or invalid
