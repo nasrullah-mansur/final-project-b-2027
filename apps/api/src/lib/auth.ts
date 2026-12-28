@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { env } from "./env";
+import { sendEmailInBackground } from "./mailer";
 import { prisma } from "./prisma";
 
 import { APIError } from "better-auth/api";
@@ -17,7 +18,24 @@ export const auth = betterAuth({
     secret: env.BETTER_AUTH_SECRET,
     trustedOrigins: [env.SITE_URL],
     database: prismaAdapter(prisma, { provider: "postgresql" }),
-    emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 128 },
+    emailAndPassword: {
+        enabled: true,
+        minPasswordLength: 8,
+        maxPasswordLength: 128,
+        resetPasswordTokenExpiresIn: 30 * MINUTE,
+        revokeSessionsOnPasswordReset: true,
+        sendResetPassword: async ({ user, token }) => {
+            sendEmailInBackground({
+                to: user.email,
+                subject: "Reset your password",
+                template: "reset-password",
+                variables: {
+                    name: user.name,
+                    resetUrl: `${env.SITE_URL}/reset-password?token=${encodeURIComponent(token)}`,
+                },
+            });
+        },
+    },
     user: {
         additionalFields: {
             // input: false means a client can never set these fields
@@ -53,6 +71,18 @@ export const auth = betterAuth({
                     return { data: { ...session, expiresAt: new Date(Date.now() + 12 * HOUR * 1000) } };
                 },
             },
+        },
+    },
+    rateLimit: {
+        enabled: true,
+        storage: "database",
+        window: MINUTE,
+        max: 100,
+        customRules: {
+            "/sign-in/*": { window: 15 * MINUTE, max: 10 },
+            "/sign-up/*": { window: 15 * MINUTE, max: 10 },
+            "/request-password-reset": { window: 15 * MINUTE, max: 10 },
+            "/reset-password": { window: 15 * MINUTE, max: 10 },
         },
     },
     advanced: {

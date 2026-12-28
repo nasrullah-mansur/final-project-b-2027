@@ -9,6 +9,13 @@ const schema = z.object({
     DATABASE_URL: z.string().min(1),
     SITE_URL: z.url(),
     BETTER_AUTH_SECRET: z.string().min(32),
+    SHOP_NAME: z.string().min(1).default("My Shop"),
+    GMAIL_USER: z.email(),
+    // Google shows the app password with spaces, so remove them
+    GMAIL_APP_PASSWORD: z
+        .string()
+        .transform((value) => value.replaceAll(" ", ""))
+        .pipe(z.string().length(16)),
 });
 
 // Fail at startup if a value is missing or invalid
