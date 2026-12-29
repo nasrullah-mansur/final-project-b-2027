@@ -11,7 +11,7 @@ export function AdminNavLink({ href, label }: { href: string; label: string }) {
         <Link
             href={href}
             aria-current={isActive ? "page" : undefined}
-            className="block whitespace-nowrap rounded-md px-3 py-2 text-sm hover:bg-gray-100 aria-[current=page]:bg-gray-900 aria-[current=page]:text-white"
+            className="block whitespace-nowrap rounded-md px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
         >
             {label}
         </Link>

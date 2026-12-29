@@ -1,7 +1,7 @@
 "use client";
 
 import { FormField } from "@/components/auth/form-field";
-import { Button } from "@/components/ui/button";
+import { LoadingButton } from "@/components/loading-button";
 import { authClient } from "@/lib/auth-client";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { getSafeNext } from "@/lib/safe-next";
@@ -60,18 +60,19 @@ export function LoginForm() {
                     {errors.root.message}
                 </p>
             )}
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? "Logging in..." : "Log in"}
-            </Button>
+            <Link href="/forgot-password" className="block text-sm underline">
+                Forgot password?
+            </Link>
+            <LoadingButton type="submit" className="h-11 w-full" isLoading={isSubmitting}>
+                Log in
+            </LoadingButton>
             <p className="text-center text-sm">
                 New here?{" "}
                 <Link href={registerUrl} className="underline">
                     Create an account
                 </Link>
             </p>
-            <Link href="/forgot-password" className="block text-sm underline">
-                Forgot password?
-            </Link>
+
         </form>
     );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { FormField } from "@/components/auth/form-field";
-import { Button } from "@/components/ui/button";
+import { LoadingButton } from "@/components/loading-button";
 import { authClient } from "@/lib/auth-client";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -72,9 +72,9 @@ export function ResetPasswordForm() {
                     {errors.root.message}
                 </p>
             )}
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+            <LoadingButton type="submit" className="w-full" isLoading={isSubmitting}>
                 {isSubmitting ? "Saving..." : "Save new password"}
-            </Button>
+            </LoadingButton>
         </form>
     );
 }

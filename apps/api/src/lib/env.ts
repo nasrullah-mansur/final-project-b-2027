@@ -16,6 +16,9 @@ const schema = z.object({
         .string()
         .transform((value) => value.replaceAll(" ", ""))
         .pipe(z.string().length(16)),
+    CLOUDINARY_CLOUD_NAME: z.string().min(1),
+    CLOUDINARY_API_KEY: z.string().min(1),
+    CLOUDINARY_API_SECRET: z.string().min(1),
 });
 
 // Fail at startup if a value is missing or invalid

@@ -1,4 +1,5 @@
 import { RequirePermission } from "@/components/admin/require-permission";
+import { CardsLoading, PageLoading } from "@/components/loading";
 import { apiGet } from "@/lib/api-server";
 
 type DashboardSummary = { totalCustomers: number; newCustomers: number };
@@ -22,7 +23,15 @@ async function Summary() {
 
 export default function AdminDashboardPage() {
     return (
-        <RequirePermission permission="orders:read" path="/admin">
+        <RequirePermission
+            permission="orders:read"
+            path="/admin"
+            fallback={
+                <PageLoading>
+                    <CardsLoading count={2} />
+                </PageLoading>
+            }
+        >
             <h1 className="mb-6 text-2xl font-semibold">Dashboard</h1>
             <Summary />
         </RequirePermission>

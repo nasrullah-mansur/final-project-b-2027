@@ -16,3 +16,6 @@ export type ErrorCode = keyof typeof ERROR_CODES;
 
 
 export * from "./auth";
+export * from "./category";
+export * from "./upload";
+

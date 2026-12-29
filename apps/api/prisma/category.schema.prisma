@@ -1,0 +1,14 @@
+model Category {
+  id        String     @id @default(dbgenerated("pg_catalog.gen_random_uuid()")) @db.Uuid
+  name      String
+  slug      String     @unique
+  imageUrl  String?
+  parentId  String?    @db.Uuid
+  sortOrder Int        @default(0)
+  isActive  Boolean    @default(true)
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children  Category[] @relation("CategoryTree")
+
+  @@index([parentId])
+  @@map("categories")
+}

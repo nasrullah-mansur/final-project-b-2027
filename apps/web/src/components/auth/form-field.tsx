@@ -13,6 +13,7 @@ export function FormField({ id, label, error, ...inputProps }: FormFieldProps) {
         <div className="space-y-2">
             <Label htmlFor={id}>{label}</Label>
             <Input
+                className="h-11"
                 id={id}
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? `${id}-error` : undefined}
