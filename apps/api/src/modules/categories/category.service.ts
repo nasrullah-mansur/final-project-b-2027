@@ -68,5 +68,8 @@ export async function remove(id: string) {
     if ((await prisma.category.count({ where: { parentId: id } })) > 0) {
         throw new AppError("INVALID_STATUS", "Move or delete the subcategories first");
     }
+    if ((await prisma.product.count({ where: { categoryId: id } })) > 0) {
+        throw new AppError("INVALID_STATUS", "Move the products to another category first");
+    }
     await prisma.category.delete({ where: { id } });
 }

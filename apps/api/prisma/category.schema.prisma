@@ -8,6 +8,7 @@ model Category {
   isActive  Boolean    @default(true)
   parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
   children  Category[] @relation("CategoryTree")
+  products  Product[]
 
   @@index([parentId])
   @@map("categories")

@@ -13,20 +13,21 @@ enum EmailStatus {
 }
 
 model User {
-  id                  String    @id @default(dbgenerated("pg_catalog.gen_random_uuid()")) @db.Uuid
+  id                  String     @id @default(dbgenerated("pg_catalog.gen_random_uuid()")) @db.Uuid
   name                String
   email               String
-  emailVerified       Boolean   @default(false)
+  emailVerified       Boolean    @default(false)
   image               String?
-  phoneNumber         String?   @unique
+  phoneNumber         String?    @unique
   phoneNumberVerified Boolean?
-  role                Role      @default(CUSTOMER)
-  isActive            Boolean   @default(true)
-  createdAt           DateTime  @default(now())
-  updatedAt           DateTime  @updatedAt
+  role                Role       @default(CUSTOMER)
+  isActive            Boolean    @default(true)
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
   sessions            Session[]
   accounts            Account[]
   addresses           Address[]
+  auditLogs           AuditLog[]
 
   @@unique([email])
   @@map("user")

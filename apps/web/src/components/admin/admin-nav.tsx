@@ -11,7 +11,7 @@ export async function AdminNav() {
     return (
         <nav aria-label="Admin" className="flex gap-1 overflow-x-auto md:flex-col">
             {items.map((item) => (
-                <AdminNavLink key={item.slug} href={getAdminPath(item.slug)} label={item.label} />
+                <AdminNavLink key={item.slug} href={getAdminPath(item.slug)} label={item.label} icon={<item.icon aria-hidden="true" className="size-4 shrink-0" />} />
             ))}
         </nav>
     );
